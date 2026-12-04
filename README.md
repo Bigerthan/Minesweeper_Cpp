@@ -25,18 +25,7 @@ A classic Minesweeper implementation built from scratch in **C++20** using the *
 | **`R` Key** | Restart the game |
 
 ---
-
-## Project Structure
-
-```text
-Minesweeper_Cpp/
-├── Test.cpp        # Entry point (main) and 60 FPS Raylib game loop
-├── GameLogic.h     # Core gameplay and rendering classes (BOARD, CELL, GRID, GAME)
-├── Engines.h       # PRNG_Engine (std::mt19937) and stateful Timer_Engine (std::chrono)
-└── Debug.h         # Debug-mode heap allocation tracker (AllocationMetrics)
-```
-
-### Architecture Highlights
+## Architecture Highlights
 - **Composition Over Inheritance:** `GAME` owns `BOARD`, `GRID`, `Timer_Engine`, and `PRNG_Engine` directly as value members rather than relying on deep inheritance hierarchies.
 - **Contiguous Grid Storage:** `GRID` stores all `CELL` instances in a single pre-reserved `std::vector<CELL>` (`row * colNum + col` row-major indexing) for cache-friendly traversal.
 - **Templated Neighbor Traversal:** A compile-time `NeighbourFunc` template helper encapsulates 8-way Moore neighborhood bounds checking and inlines custom lambdas with zero runtime overhead.
